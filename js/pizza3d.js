@@ -200,7 +200,8 @@ const squash = (key, sx, sy, sz, seg = 20) => cached(key, () => new THREE.Sphere
 const wedge = (key, r, h, theta) => cached(key, () => { const g = new THREE.CylinderGeometry(r, r, h, 10, 1, false, 0, theta); g.center(); return g; });
 
 // MeshPhysical: permette il velo lucido (clearcoat) di olio e grasso su salumi, olive, basilico, mozzarella
-const mat = (o) => new THREE.MeshPhysicalMaterial({ roughness: 0.6, metalness: 0, ...o });
+// "sheen" viene ignorato apposta: su alcune GPU di telefono dà pixel neri. Il clearcoat invece è affidabile.
+const mat = ({ sheen, sheenColor, ...o }) => new THREE.MeshPhysicalMaterial({ roughness: 0.6, metalness: 0, ...o });
 const oily = { clearcoat: 0.6, clearcoatRoughness: 0.25 };
 
 // ------------------------------------------------------------------ mozzarella fusa (campo di "pozze")
@@ -477,7 +478,9 @@ export class PizzaStage {
         return g;
       });
       const map = T.dough();
-      mesh = new THREE.Mesh(geo, M('crustM2', () => mat({ map, bumpMap: map, bumpScale: 0.7, roughness: 0.7, sheen: 0.35, sheenColor: new THREE.Color('#ffe7b8') })));
+      // niente bumpMap né sheen sull'impasto: sulle GPU dei telefoni, su superfici grandi e piatte,
+      // il calcolo del rilievo va in errore (NaN) e il cornicione diventava NERO. Il rilievo lo danno già le bolle 3D.
+      mesh = new THREE.Mesh(geo, M('crustM3', () => new THREE.MeshStandardMaterial({ map, roughness: 0.72, metalness: 0 })));
     }
     mesh.castShadow = mesh.receiveShadow = true;
     mesh.userData.kind = calzone ? 'calzone' : 'pizza';
