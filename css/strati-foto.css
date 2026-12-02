@@ -1,0 +1,77 @@
+/* Mama's Pizza – strati fotografici in 3D (vedi js/strati-foto.js) */
+
+/* ---- motore comune */
+.sf { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab; user-select: none; }
+.sf:active { cursor: grabbing; }
+.sf-scene { position: absolute; inset: 0; perspective: 1500px; perspective-origin: 50% 30%; }
+.sf-stack {
+  position: absolute; left: 50%; top: 52%; width: min(60%, 62vh, 400px); aspect-ratio: 1; margin: 0;
+  translate: -50% -50%; transform-style: preserve-3d; transition: transform 0.1s linear;
+}
+.sf-layer {
+  position: absolute; inset: 0; transform-style: preserve-3d;
+  transition: transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.35s, filter 0.35s;
+}
+.sf-layer img {
+  position: absolute; left: 50%; top: 50%; object-fit: contain; pointer-events: none; -webkit-user-drag: none;
+}
+.sf-layer img:last-child { filter: saturate(1.05); }
+.sf-layer:first-child img.sf-side:first-child { filter: brightness(0.4) blur(3px) !important; }
+.sf-layer.is-in { animation: sf-drop 0.7s cubic-bezier(0.2, 0.8, 0.25, 1.15) both; }
+@keyframes sf-drop { from { opacity: 0; translate: 0 0 160px; } to { opacity: 1; translate: 0 0 0; } }
+.sf.has-hl .sf-layer:not(.is-hl) { opacity: 0.42; }
+.sf.has-hl .sf-layer.is-hl img:last-child { filter: saturate(1.15) brightness(1.05); }
+
+.sf-labels { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s 0.25s; }
+.sf.is-exploded .sf-labels { opacity: 1; }
+.sf-label { position: absolute; left: 0; top: 0; font-size: 12px; padding: 3px 9px 3px 7px; }
+.sf-label::before { width: 22px; }
+
+/* ---- menu: la vista "3D a strati" usa le foto al posto del modello finto */
+.strati-foto { z-index: 1; opacity: 0; pointer-events: none; transition: opacity 0.4s; }
+.menu-stage.has-strati-foto:not(.is-photo) .strati-foto { opacity: 1; pointer-events: auto; }
+.menu-stage.has-strati-foto #menu-canvas,
+.menu-stage.has-strati-foto > .strata { display: none; }
+.menu-stage.has-strati-foto:not(.is-photo) {
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(255, 214, 150, 0.35), transparent 62%),
+    radial-gradient(ellipse at 50% 55%, transparent 45%, rgba(40, 14, 6, 0.55) 100%),
+    repeating-linear-gradient(90deg, rgba(190, 24, 30, 0.42) 0 26px, transparent 26px 52px),
+    repeating-linear-gradient(0deg, rgba(190, 24, 30, 0.42) 0 26px, transparent 26px 52px),
+    #f7efe2;
+}
+.menu-stage.has-strati-foto .stage-hint,
+.menu-stage.has-strati-foto .explode-btn,
+.menu-stage.has-strati-foto .view-toggle { z-index: 3; }
+
+/* ---- kebab */
+.kb-stage {
+  position: relative; height: clamp(300px, 46vh, 440px); margin-bottom: 22px; border: 3px solid var(--ink, #1d1515);
+  border-radius: 28px; overflow: hidden; box-shadow: 8px 10px 0 var(--ink, #1d1515);
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(255, 214, 150, 0.35), transparent 62%),
+    radial-gradient(ellipse at 50% 55%, transparent 45%, rgba(40, 14, 6, 0.55) 100%),
+    repeating-linear-gradient(90deg, rgba(190, 24, 30, 0.42) 0 22px, transparent 22px 44px),
+    repeating-linear-gradient(0deg, rgba(190, 24, 30, 0.42) 0 22px, transparent 22px 44px),
+    #f7efe2;
+}
+.kb-stage .sf-stack { width: min(70%, 340px); top: 58%; }
+.kb-title {
+  position: absolute; left: 14px; bottom: 12px; z-index: 2; margin: 0; padding: 6px 12px; border-radius: 99px;
+  background: #fffaf0; border: 2px solid var(--ink, #1d1515); box-shadow: 2px 3px 0 var(--ink, #1d1515);
+  font: 700 15px var(--f-cond, sans-serif); color: var(--red, #d4202a); pointer-events: none;
+}
+.kb-stage .kb-explode { z-index: 2; }
+.kb-stage .stage-hint { z-index: 2; }
+#kebab-list li { cursor: pointer; border-radius: 10px; transition: background 0.2s; }
+#kebab-list li.is-sel { background: rgba(212, 32, 42, 0.08); }
+
+@media (max-width: 900px) {
+  .sf-stack { width: min(70%, 30vh); top: 58%; }
+  .sf-label { font-size: 10px; padding: 2px 7px 2px 6px; }
+  .kb-stage { height: 320px; border-radius: 20px; box-shadow: 5px 6px 0 var(--ink, #1d1515); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sf-layer, .sf-labels { transition: none; }
+  .sf-layer.is-in { animation: none; }
+}

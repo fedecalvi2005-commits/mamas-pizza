@@ -6,20 +6,18 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Mama's Pizza · Pizzeria a Iseo, Provaglio d'Iseo e Cazzago San Martino</title>
-  <meta name="description" content="Mama's Pizza: qualità, passione e tanto gusto. Pizze classiche, di mare, bianche, family, metro e in teglia, kebab. Asporto e consegna a domicilio a Iseo, Provaglio d'Iseo e Cazzago San Martino. Prenotazioni al telefono." />
+  <meta name="description" content="Mama's Pizza: qualità, passione e tanto gusto. Pizze classiche, di mare, bianche, family, metro, mezzo metro e in teglia, kebab. Asporto e consegna a domicilio a Iseo, Provaglio d'Iseo e Cazzago San Martino. Ordini al telefono." />
   <meta name="theme-color" content="#d4202a" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23d4202a'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23f6eedc' font-family='Arial Black'%3EM%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=Kaushan+Script&family=Permanent+Marker&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
-  <script type="importmap">
-    { "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-    } }
-  </script>
-  <script type="module" src="js/app.js"></script>
+  <link rel="stylesheet" href="css/film.css" />
+  <link rel="stylesheet" href="css/strati-3d.css" />
+  <script defer src="js/sito.js"></script>
+  <script defer src="js/vendor/three/three.classic.min.js"></script>
+  <script defer src="js/strati-3d.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -28,19 +26,22 @@
     "slogan": "Qualità, passione e tanto gusto",
     "sameAs": ["https://www.instagram.com/mamaspizza_/"],
     "subOrganization": [
-      { "@type": "Restaurant", "name": "Mama's Pizza Iseo", "servesCuisine": ["Pizza", "Kebab"], "telephone": "+390309822247", "acceptsReservations": "true", "address": { "@type": "PostalAddress", "streetAddress": "Via Roma 11", "addressLocality": "Iseo", "postalCode": "25049", "addressRegion": "BS", "addressCountry": "IT" } },
-      { "@type": "Restaurant", "name": "Mama's Pizza Provaglio d'Iseo", "servesCuisine": ["Pizza", "Kebab"], "telephone": "+390309823505", "acceptsReservations": "true", "address": { "@type": "PostalAddress", "streetAddress": "Via Sebina", "addressLocality": "Provaglio d'Iseo", "postalCode": "25050", "addressRegion": "BS", "addressCountry": "IT" } },
-      { "@type": "Restaurant", "name": "Mama's Pizza Cazzago San Martino", "servesCuisine": ["Pizza", "Kebab"], "telephone": "+390307751301", "acceptsReservations": "true", "address": { "@type": "PostalAddress", "addressLocality": "Cazzago San Martino", "addressRegion": "BS", "addressCountry": "IT" } }
+      { "@type": "Restaurant", "name": "Mama's Pizza Iseo", "servesCuisine": ["Pizza", "Kebab"], "telephone": "+390309822247", "acceptsReservations": "false", "address": { "@type": "PostalAddress", "streetAddress": "Via Roma 11", "addressLocality": "Iseo", "postalCode": "25049", "addressRegion": "BS", "addressCountry": "IT" } },
+      { "@type": "Restaurant", "name": "Mama's Pizza Provaglio d'Iseo", "servesCuisine": ["Pizza", "Kebab"], "telephone": "+390309823505", "acceptsReservations": "false", "address": { "@type": "PostalAddress", "streetAddress": "Via Sebina", "addressLocality": "Provaglio d'Iseo", "postalCode": "25050", "addressRegion": "BS", "addressCountry": "IT" } },
+      { "@type": "Restaurant", "name": "Mama's Pizza Cazzago San Martino", "servesCuisine": ["Pizza", "Kebab"], "telephone": "+390307751301", "acceptsReservations": "false", "address": { "@type": "PostalAddress", "addressLocality": "Cazzago San Martino", "addressRegion": "BS", "addressCountry": "IT" } }
     ]
   }
   </script>
 </head>
 <body>
-  <div class="loader" id="loader" aria-hidden="true">
+  <div class="loader" id="loader">
     <div class="loader-inner">
+      <img class="logo-mamas logo-mamas--loader" src="media/logo-mamas.png" alt="" width="127" height="119" decoding="async" />
       <p class="wordmark wordmark--loader"><span class="wm-mamas">MAMA'S</span><span class="wm-pizza">pizza</span></p>
       <div class="loader-bar"><span id="loader-fill"></span></div>
       <p class="loader-line"><span id="loader-num">0</span>% · <span id="loader-text">Mama sta accendendo il forno…</span></p>
+      <button class="btn btn--red btn--big loader-enter" type="button" id="enter" hidden>Entra in pizzeria</button>
+      <p class="loader-hint" id="enter-hint" hidden>Con suoni brevi sulle azioni, li spegni dal tasto in alto.</p>
     </div>
   </div>
 
@@ -48,6 +49,7 @@
 
   <header class="nav" id="nav">
     <a class="nav-brand" href="#top" aria-label="Mama's Pizza, torna all'inizio">
+      <img class="logo-mamas logo-mamas--nav" src="media/logo-mamas.png" alt="" width="127" height="119" decoding="async" />
       <span class="wordmark wordmark--nav"><span class="wm-mamas">MAMA'S</span><span class="wm-pizza">pizza</span></span>
     </a>
     <nav class="nav-links" aria-label="Sezioni">
@@ -56,41 +58,114 @@
       <a href="#formati">Family · Metro · Teglia</a>
       <a href="#kebab">Kebab</a>
       <a href="#consegna" data-nav="consegna">Consegna</a>
-      <a href="#sedi" data-nav="sedi">Sedi</a>
+      <a href="#sedi" data-nav="sedi">Dove trovarci</a>
     </nav>
-    <button class="btn btn--red nav-call" type="button" data-call="prenota">
+    <button class="sound-toggle" type="button" id="sound-toggle" aria-pressed="true" aria-label="Suoni">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="st-wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="st-off" d="M16 9l6 6M22 9l-6 6"/></svg>
+      <span class="st-label">Suoni sì</span>
+    </button>
+    <button class="btn btn--red nav-call" type="button" data-call="ordina">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
-      <span>Prenota al telefono</span>
+      <span>Ordina al telefono</span>
     </button>
   </header>
 
   <main>
-    <!-- ================================================= HERO -->
-    <section class="hero" id="top" data-page="home" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="star" aria-hidden="true">★</span> Iseo · Provaglio d'Iseo · Cazzago S.M.</p>
-        <h1 id="hero-title" class="wordmark wordmark--hero"><span class="wm-mamas">MAMA'S</span><span class="wm-pizza">pizza</span></h1>
-        <p class="hero-tag brush brush--black">Qualità, passione e tanto gusto</p>
-        <p class="hero-lead">Più di 50 pizze tra classiche, di mare e bianche, le giganti Family, Metro e in Teglia, kebab e frittura. Da gustare da noi, da portare via o a casa tua.</p>
-        <div class="hero-actions">
-          <a class="btn btn--red btn--big" href="#menu">Scegli la tua pizza</a>
-          <button class="btn btn--ghost btn--big" type="button" data-call="prenota">Prenota chiamando</button>
+    <!-- ================================================= HOME: LA MARGHERITA PASSO PER PASSO (video guidato dallo scroll) -->
+    <section class="film" id="top" data-page="home" aria-labelledby="hero-title">
+      <div class="film-sticky">
+        <div class="film-stage" aria-hidden="true"></div>
+        <img class="film-still" src="media/poster-margherita.jpg" alt="La Margherita di Mama's appena sfornata, con basilico fresco e un filo d'olio" />
+        <div class="film-shade" aria-hidden="true"></div>
+        <div class="film-veil" aria-hidden="true"></div>
+
+        <div class="film-panels">
+          <article class="fp fp--intro" data-station="impasto">
+            <p class="fp-eyebrow"><span class="star" aria-hidden="true">★</span> Iseo · Provaglio d'Iseo · Cazzago S.M.</p>
+            <img class="logo-mamas logo-mamas--film" src="media/logo-mamas.png" alt="" width="127" height="119" decoding="async" />
+            <h1 id="hero-title" class="wordmark wordmark--film"><span class="wm-mamas">MAMA'S</span><span class="wm-pizza">pizza</span></h1>
+            <p class="fp-title">La Margherita, passo per passo</p>
+            <p class="fp-body">Ti facciamo vedere come nasce la pizza più semplice del menù. Scorri e segui le mani del pizzaiolo, dal panetto al basilico.</p>
+            <button class="fp-next" type="button" data-film-next><span>Comincia</span><i aria-hidden="true"></i></button>
+          </article>
+          <article class="fp" data-station="steso">
+            <p class="fp-num">01 · L'impasto</p>
+            <h2 class="fp-title">Steso a mano, mai col mattarello</h2>
+            <p class="fp-body">Il panetto ha riposato e lievitato con calma<sup>*</sup>. Le dita lo allargano dal centro e spingono l'aria verso il bordo: è da lì che in forno nasce il cornicione.</p>
+            <small class="fp-foot">* dato di esempio, da confermare con il cliente</small>
+          </article>
+          <article class="fp" data-station="pomodoro">
+            <p class="fp-num">02 · Il pomodoro</p>
+            <h2 class="fp-title">Un mestolo, a spirale</h2>
+            <p class="fp-body">Pomodoro pelato schiacciato e un pizzico di sale<sup>*</sup>. Si stende con il dorso del mestolo partendo dal centro e si lascia libero un dito di bordo.</p>
+            <small class="fp-foot">* dato di esempio, da confermare con il cliente</small>
+          </article>
+          <article class="fp" data-station="mozzarella">
+            <p class="fp-num">03 · La mozzarella</p>
+            <h2 class="fp-title">Fior di latte spezzato a mano</h2>
+            <p class="fp-body">Pezzi irregolari, non a fette: in cottura si sciolgono a isole e lasciano respirare il pomodoro sotto.</p>
+          </article>
+          <article class="fp" data-station="pala">
+            <p class="fp-num">04 · La pala</p>
+            <h2 class="fp-title">Un colpo secco sul marmo</h2>
+            <p class="fp-body">La pala scivola sotto la pizza in un solo movimento. Se esiti, l'impasto si attacca: per questo c'è la farina sul banco.</p>
+          </article>
+          <article class="fp" data-station="forno">
+            <p class="fp-num">05 · Il forno</p>
+            <h2 class="fp-title">Dentro, accanto alla fiamma<sup>*</sup></h2>
+            <p class="fp-body">La pizza si appoggia sul piano di pietra rovente, con il fuoco di legna a lato. Da qui conta ogni secondo.</p>
+            <small class="fp-foot">* dato di esempio, da confermare con il cliente</small>
+          </article>
+          <article class="fp" data-station="cotta">
+            <p class="fp-num">06 · La cottura</p>
+            <h2 class="fp-title">Il bordo si gonfia e si macchia<sup>*</sup></h2>
+            <p class="fp-body">Il calore della pietra cuoce la base, quello della cupola il sopra. Le macchie scure sul cornicione sono il segno del forno a legna, non una bruciatura.</p>
+            <small class="fp-foot">* dato di esempio, da confermare con il cliente</small>
+          </article>
+          <article class="fp" data-station="sfornata">
+            <p class="fp-num">07 · Fuori dal forno</p>
+            <h2 class="fp-title">Ancora fumante</h2>
+            <p class="fp-body">Sul banco per pochi secondi, giusto il tempo del tocco finale.</p>
+          </article>
+          <article class="fp fp--end" data-station="margherita">
+            <p class="fp-num">08 · Il basilico</p>
+            <h2 class="fp-title">Il basilico va alla fine</h2>
+            <p class="fp-body">Messo dopo la cottura resta verde e profuma. Un filo d'olio extravergine e la Margherita è pronta.</p>
+            <div class="fp-actions">
+              <button class="btn btn--red btn--big" type="button" data-add-pizza="margherita">Aggiungi la Margherita · € 6,50</button>
+              <a class="btn btn--ghost btn--big" href="#menu">Tutto il menù</a>
+            </div>
+            <p class="fp-added" role="status" aria-live="polite"></p>
+          </article>
         </div>
-        <p class="hero-note">Prenotazioni solo al telefono · Consegna a domicilio <a href="#consegna">per zona</a></p>
+
+        <div class="oven-hud" aria-hidden="true">
+          <div class="oh-cell"><span class="oh-label">Forno</span><b class="oh-val"><span data-temp>430</span><small>°C</small></b></div>
+          <div class="oh-cell"><span class="oh-label">Cottura</span><b class="oh-val" data-timer>0:00</b></div>
+          <div class="oh-bar"><i></i></div>
+        </div>
+
+        <nav class="film-rail" aria-label="Passaggi della Margherita">
+          <ol>
+            <li><button type="button" data-goto="0" aria-label="Il panetto"><span>Panetto</span></button></li>
+            <li><button type="button" data-goto="1" aria-label="L'impasto steso"><span>Impasto</span></button></li>
+            <li><button type="button" data-goto="2" aria-label="Il pomodoro"><span>Pomodoro</span></button></li>
+            <li><button type="button" data-goto="3" aria-label="La mozzarella"><span>Mozzarella</span></button></li>
+            <li><button type="button" data-goto="4" aria-label="La pala"><span>Pala</span></button></li>
+            <li><button type="button" data-goto="5" aria-label="Nel forno"><span>Forno</span></button></li>
+            <li><button type="button" data-goto="6" aria-label="La cottura"><span>Cottura</span></button></li>
+            <li><button type="button" data-goto="7" aria-label="Sfornata"><span>Sfornata</span></button></li>
+            <li><button type="button" data-goto="8" aria-label="Il basilico"><span>Basilico</span></button></li>
+          </ol>
+        </nav>
+        <p class="film-note">* Tempi, temperature e ricetta sono di esempio: da confermare con il cliente.</p>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="sunburst"></div>
-        <div class="hero-stage stage"><canvas id="hero-canvas"></canvas></div>
-        <div class="sticker sticker--price"><b>Margherita</b><span>€ 6,50</span></div>
-        <div class="sticker sticker--hot">Dal forno<br />a casa tua</div>
-      </div>
-      <a class="scroll-cue" href="#menu"><span>Scorri</span><i aria-hidden="true"></i></a>
     </section>
 
     <div class="marquee" data-page="home" aria-hidden="true">
       <div class="marquee-track">
-        <span>Pizza</span><b>★</b><span>Pizze di mare</span><b>★</b><span>Pizze bianche</span><b>★</b><span>Family</span><b>★</b><span>Metro</span><b>★</b><span>In teglia</span><b>★</b><span>Kebab</span><b>★</b><span>Frittura</span><b>★</b><span>Senza glutine</span><b>★</b>
-        <span>Pizza</span><b>★</b><span>Pizze di mare</span><b>★</b><span>Pizze bianche</span><b>★</b><span>Family</span><b>★</b><span>Metro</span><b>★</b><span>In teglia</span><b>★</b><span>Kebab</span><b>★</b><span>Frittura</span><b>★</b><span>Senza glutine</span><b>★</b>
+        <span>Pizza</span><b>★</b><span>Pizze di mare</span><b>★</b><span>Pizze bianche</span><b>★</b><span>Family</span><b>★</b><span>Metro</span><b>★</b><span>Mezzo metro</span><b>★</b><span>In teglia</span><b>★</b><span>Kebab</span><b>★</b><span>Frittura</span><b>★</b><span>Senza glutine</span><b>★</b>
+        <span>Pizza</span><b>★</b><span>Pizze di mare</span><b>★</b><span>Pizze bianche</span><b>★</b><span>Family</span><b>★</b><span>Metro</span><b>★</b><span>Mezzo metro</span><b>★</b><span>In teglia</span><b>★</b><span>Kebab</span><b>★</b><span>Frittura</span><b>★</b><span>Senza glutine</span><b>★</b>
       </div>
     </div>
 
@@ -110,8 +185,8 @@
       </a>
       <a class="hp-card hp-card--sedi" href="#sedi">
         <span class="hp-num">03</span>
-        <b>Prenota un tavolo</b>
-        <span>Iseo, Provaglio d'Iseo e Cazzago S.M.: si prenota al telefono.</span>
+        <b>Dove trovarci</b>
+        <span>Iseo, Provaglio d'Iseo e Cazzago S.M.: indirizzi, orari e telefoni delle tre pizzerie.</span>
         <i aria-hidden="true">→</i>
       </a>
     </section>
@@ -125,8 +200,17 @@
 
       <div class="menu-grid">
         <div class="menu-stage-wrap">
-          <div class="menu-stage stage" id="menu-stage">
+          <div class="menu-stage stage is-photo" id="menu-stage">
             <canvas id="menu-canvas" aria-label="Pizza in 3D con i suoi ingredienti" role="img"></canvas>
+            <div class="menu-photo" id="menu-photo" aria-hidden="true"><img alt="" decoding="async" /><img alt="" decoding="async" /><video class="mp-split" muted playsinline preload="none"></video></div>
+            <div class="view-toggle" role="group" aria-label="Come vuoi vedere la pizza">
+              <button type="button" data-view="foto" aria-pressed="true">Foto</button>
+              <button type="button" data-view="3d" aria-pressed="false">3D a strati</button>
+            </div>
+            <button class="btn btn--ghost split-btn" type="button" id="split-btn" aria-pressed="false" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M6 12h12M8 17h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>
+              <span>Scomponi la pizza</span>
+            </button>
             <p class="stage-hint" id="stage-hint">Trascina per girarla</p>
             <div class="strata" id="strata" aria-hidden="true"></div>
             <button class="btn btn--ghost explode-btn" type="button" id="explode-btn" aria-pressed="false">
@@ -224,11 +308,11 @@
       </div>
     </section>
 
-    <!-- ================================================= SEDI / PRENOTA -->
+    <!-- ================================================= SEDI / DOVE TROVARCI -->
     <section class="sedi paper-dark" id="sedi" data-page="sedi" aria-labelledby="sedi-title">
       <div class="section-head section-head--light">
-        <h2 id="sedi-title" class="brush brush--cream">Prenota un tavolo</h2>
-        <p class="script-sub">si prenota solo al telefono: ti rispondiamo noi</p>
+        <h2 id="sedi-title" class="brush brush--cream">Dove trovarci</h2>
+        <p class="script-sub">passa a prenderla o chiamaci per ordinare</p>
       </div>
       <div class="sedi-grid" id="sedi-grid"></div>
     </section>
@@ -237,22 +321,30 @@
   <footer class="footer">
     <div class="checker" aria-hidden="true"></div>
     <div class="footer-inner">
+      <img class="logo-mamas logo-mamas--foot" src="media/logo-mamas.png" alt="" width="127" height="119" decoding="async" />
       <p class="wordmark wordmark--foot"><span class="wm-mamas">MAMA'S</span><span class="wm-pizza">pizza</span></p>
       <p class="buon brush brush--black">Buon appetito!</p>
       <p class="footer-links">
         <a href="https://www.instagram.com/mamaspizza_/" target="_blank" rel="noopener">Instagram @mamaspizza_</a>
-        <a href="#menu">Menù</a><a href="#consegna">Consegna</a><a href="#sedi">Sedi e telefoni</a>
+        <a href="#menu">Menù</a><a href="#consegna">Consegna</a><a href="#sedi">Dove trovarci</a>
       </p>
       <p class="legal">© Mama's Pizza · P. IVA da inserire · Prezzi dal menù pubblicato a settembre 2026, possono variare.</p>
     </div>
   </footer>
 
-  <!-- ================================================= SIPARIO CAMBIO PAGINA (stile I Bracieri) -->
+  <!-- ================================================= CAMBIO PAGINA: il coperchio del cartone della pizza si chiude e si riapre -->
   <div class="curtain" id="curtain" aria-hidden="true">
-    <div class="curtain-inner">
-      <span class="wordmark"><span class="wm-mamas">MAMA'S</span><span class="wm-pizza">pizza</span></span>
-      <p class="curtain-page" id="curtain-page">Il menù</p>
-      <p class="curtain-line">Sforniamo la pagina<span class="dots"><i>.</i><i>.</i><i>.</i></span></p>
+    <div class="box-dim"></div>
+    <div class="box-lid">
+      <div class="box-flap"></div>
+      <div class="curtain-inner">
+        <div class="box-stamp">
+          <span class="wordmark"><span class="wm-mamas">MAMA'S</span><span class="wm-pizza">pizza</span></span>
+          <span class="box-ring">Pizza calda · Iseo · Provaglio d'Iseo · Cazzago S.M.</span>
+        </div>
+        <p class="curtain-page" id="curtain-page">Il menù</p>
+        <p class="curtain-line">Sforniamo la pagina<span class="dots"><i>.</i><i>.</i><i>.</i></span></p>
+      </div>
     </div>
   </div>
   <p class="sr" id="page-announce" aria-live="polite"></p>
@@ -297,12 +389,12 @@
       <h2 id="call-title">Chiama Mama's</h2>
       <button class="x" type="button" data-close aria-label="Chiudi">×</button>
     </div>
-    <p class="drawer-note">Per prenotare un tavolo o ordinare, scegli la pizzeria più vicina.</p>
+    <p class="drawer-note">Per ordinare, chiama la pizzeria più vicina a te.</p>
     <div class="call-list" id="call-list"></div>
   </dialog>
 
   <nav class="mobile-bar" aria-label="Azioni rapide">
-    <button type="button" data-call="prenota"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Chiama</button>
+    <button type="button" data-call="ordina"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Chiama</button>
     <a href="#menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="9" cy="10" r="1.4" /><circle cx="14.5" cy="9" r="1.2" /><circle cx="13" cy="14.5" r="1.5" /></svg>Menù</a>
     <a href="#consegna"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z" /><circle cx="7" cy="17" r="2" /><circle cx="17" cy="17" r="2" /></svg>Consegna</a>
     <button type="button" data-open-conto><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z" /><path d="M9 8h6M9 12h6" /></svg>Conto <b id="mb-count">0</b></button>

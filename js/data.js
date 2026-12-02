@@ -173,14 +173,15 @@ export const MENU = [
 export const FORMATS = [
   { id: 'family', name: 'Pizze Family', from: 15, to: 30, maxTastes: 3, note: 'La tonda grande da dividere' },
   { id: 'metro', name: 'Pizze Metro', from: 25, to: 42, maxTastes: 4, note: 'Un metro di pizza per la tavolata' },
-  { id: 'teglia', name: 'Pizze in Teglia', from: 20, to: 36, maxTastes: 4, note: 'Alta e soffice, in teglia' },
+  { id: 'mezzometro', name: 'Pizze Mezzo Metro', ask: true, note: 'Mezzo metro di pizza, per due o tre persone' }, // prezzo da avere da Mama's
+  { id: 'teglia', name: 'Pizza in Teglia al trancio', from: 2.5, to: 2.5, slice: true, maxTastes: 1, note: 'Tonda e alta, più spessa delle altre: la tagliamo e la vendiamo a tranci' },
 ];
 
 export const KEBAB = [
   { id: 'kebab-panino', name: 'Kebab Panino', price: 6 },
   { id: 'kebab-panino-p', name: 'Kebab Panino con patatine*', price: 7 },
-  { id: 'kebab-tortillas', name: 'Kebab Tortillas', price: 7 },
-  { id: 'kebab-tortillas-p', name: 'Kebab Tortillas con patatine*', price: 8 },
+  { id: 'kebab-tortillas', name: 'Piadina Kebab', price: 7 },
+  { id: 'kebab-tortillas-p', name: 'Piadina Kebab con patatine*', price: 8 },
   { id: 'kebab-piatto', name: 'Kebab Piatto', price: 9 },
   { id: 'kebab-piatto-p', name: 'Kebab Piatto con patatine*', price: 10 },
   { id: 'panozzo', name: 'Panozzo Kebab', price: 9 },
@@ -189,7 +190,6 @@ export const KEBAB = [
 export const KEBAB_NOTE = 'Sempre con insalata, pomodori, cipolle, salsa piccante e salsa yogurt.';
 export const EXTRAS = [
   { id: 'panpizza', name: 'PanPizza farcito', price: 6, priceTo: 10 },
-  { id: 'insalatone', name: 'Insalatone', price: 5, priceTo: 11 },
 ];
 // Dalle storie in evidenza su Instagram: esistono, ma i dettagli non sono pubblici.
 export const ALSO = ['Menù pranzo', 'Frittura', 'Bibite', 'Senza glutine'];

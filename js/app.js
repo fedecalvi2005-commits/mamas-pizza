@@ -1,6 +1,8 @@
 import {
   MENU, FORMATS, KEBAB, KEBAB_NOTE, EXTRAS, ALSO, LOCATIONS, DELIVERY, INGREDIENTS, allPizzas, euro,
 } from './data.js';
+import { initFilm } from './film.js';
+import * as sound from './sound.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -17,7 +19,7 @@ const store = {
 };
 
 // ================================================================= LOADER + 3D
-let heroStage = null, menuStage = null;
+let heroStage = null, menuStage = null, film = null;
 const loader = $('#loader');
 const setLoad = (n, text) => {
   $('#loader-fill').style.width = n + '%';
@@ -28,30 +30,42 @@ const setLoad = (n, text) => {
 async function boot() {
   setLoad(15, 'Mama sta accendendo il forno…');
   const t0 = performance.now();
+  const filmRoot = $('.film');
+  film = filmRoot ? initFilm(filmRoot, { reduced, on: {
+    station: (i) => { sound.step(); if (i === 5) sound.crackle(); },
+    cut: () => sound.whoosh(),
+    baked: () => sound.ding(),
+  } }) : null;
   let stageMod = null;
   try {
     stageMod = await import('./pizza3d.js');
-    setLoad(55, 'Stende l\'impasto…');
+    setLoad(45, 'Stende l\'impasto…');
   } catch (e) {
     console.warn('3D non disponibile', e);
   }
   await document.fonts?.ready;
-  setLoad(80, 'Il pomodoro, la mozzarella…');
+  setLoad(65, 'Il pomodoro, la mozzarella…');
   if (stageMod && stageMod.has3D()) {
     try {
-      heroStage = new stageMod.PizzaStage($('#hero-canvas'), { board: true, spin: 0.22, dist: 6.4 });
       menuStage = new stageMod.PizzaStage($('#menu-canvas'), { interactive: true, board: true, dist: 5.2, labels: $('#strata') });
-    } catch (e) { console.warn(e); heroStage = menuStage = null; }
+    } catch (e) { console.warn(e); menuStage = null; }
   }
   if (!menuStage) document.documentElement.classList.add('no-3d');
+  if (film?.ready) await film.ready; // al massimo 2,5 s
   const wait = reduced ? 0 : Math.max(0, 900 - (performance.now() - t0));
   setTimeout(() => {
-    setLoad(100, 'Pronta!');
-    setTimeout(() => {
+    setLoad(100, 'Pronta, si inforna!');
+    const enter = $('#enter');
+    enter.hidden = false; $('#enter-hint').hidden = false;
+    enter.focus({ preventScroll: true });
+    enter.addEventListener('click', () => {
+      // tutto sincrono dentro il gesto: sblocco audio e video (iPhone)
+      if (sound.isOn()) sound.unlock();
+      film?.prime?.();
       loader.classList.add('is-done');
-      heroStage?.setPizza(byId.margherita, { intro: true });
+      document.documentElement.classList.add('is-entered');
       select(currentId, { intro: true });
-    }, reduced ? 0 : 250);
+    }, { once: true });
   }, wait);
 }
 
@@ -334,25 +348,42 @@ function bindConto() {
 // ================================================================= SCROLL FX
 function bindScroll() {
   const nav = $('#nav');
-  const hero = $('.hero');
+  const filmEl = $('.film');
   let ticking = false;
   const onScroll = () => {
     ticking = false;
     nav.classList.toggle('is-scrolled', scrollY > 20);
-    const p = Math.min(1, scrollY / (hero.offsetHeight || 1));
-    heroStage?.setTilt(0.35 * p + (pointer.y * 0.12), pointer.x * 0.12);
+    // sopra il film la barra resta scura e trasparente
+    const onFilm = !!filmEl && !filmEl.hidden && filmEl.getBoundingClientRect().bottom > nav.offsetHeight;
+    nav.classList.toggle('on-film', onFilm);
   };
-  const pointer = { x: 0, y: 0 };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-  hero.addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse') return;
-    pointer.x = (e.clientX / innerWidth - 0.5) * 2;
-    pointer.y = (e.clientY / innerHeight - 0.5) * 2;
-    onScroll();
-  });
+  addEventListener('resize', onScroll);
+  document.addEventListener('mp:page', onScroll);
   onScroll();
   const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add('is-in'), io.unobserve(e.target))), { threshold: 0.15 });
   $$('.reveal, .section-head').forEach((el) => { el.classList.add('reveal'); io.observe(el); });
+
+  // Margherita dal film al conto
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-add-pizza]');
+    if (b) {
+      const p = byId[b.dataset.addPizza];
+      addToConto({ id: p.id, name: p.name, price: p.price }, b);
+      const msg = b.closest('.fp')?.querySelector('.fp-added');
+      if (msg) msg.textContent = `${p.name} nel conto ✓ (${euro(p.price)})`;
+    }
+    if (e.target.closest('button, a[href]')) sound.tap();
+  });
+
+  // interruttore suoni
+  const st = $('#sound-toggle');
+  const paint = () => {
+    st.setAttribute('aria-pressed', String(sound.isOn()));
+    $('.st-label', st).textContent = sound.isOn() ? 'Suoni sì' : 'Suoni no';
+  };
+  st.addEventListener('click', () => { sound.setOn(!sound.isOn()); paint(); });
+  paint();
 }
 
 // ================================================================= PAGINE + SIPARIO (stile I Bracieri)
@@ -385,6 +416,7 @@ function showPage(page, hash, animate) {
   const h = first.querySelector('h1, h2');
   if (h && animate) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
   if (/^#pizza-/.test(hash)) select(hash.slice(7));
+  document.dispatchEvent(new Event('mp:page'));
 }
 
 function go(hash, push = true) {

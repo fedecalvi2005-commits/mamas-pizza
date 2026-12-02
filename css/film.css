@@ -1,0 +1,280 @@
+/* Mama's Pizza – home "La Margherita passo per passo" (direzione A, Forno di sera) */
+:root {
+  --night: #0d0907;
+  --ember: #e9733a;
+  --veil: 12, 8, 6;
+}
+::selection { background: var(--red); color: var(--cream); }
+html, body { overflow-x: clip; }
+
+/* ------------------------------------------------------------ demo ribbon */
+.demo-ribbon {
+  position: fixed; z-index: 90; left: -46px; bottom: 22px; width: 160px; transform: rotate(45deg);
+  background: var(--gold); color: var(--ink); text-align: center; pointer-events: none;
+  font: 700 13px/26px var(--f-cond); letter-spacing: 0.18em; text-transform: uppercase;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* ------------------------------------------------------------ loader: ingresso */
+.loader-enter { margin-top: 6px; }
+.loader-hint { margin: -8px 0 0; font-size: 15px; color: var(--muted); }
+
+/* ------------------------------------------------------------ nav sopra il film */
+.nav.on-film { background: linear-gradient(rgba(var(--veil), 0.62), rgba(var(--veil), 0)); backdrop-filter: none; -webkit-backdrop-filter: none; border-color: transparent; box-shadow: none; }
+.nav.on-film .nav-links a { color: var(--cream); }
+.nav.on-film .nav-links a[aria-current='page'] { color: var(--gold); }
+.nav.on-film .wm-pizza { color: var(--cream); }
+.nav.on-film .sound-toggle { color: var(--cream); border-color: rgba(246, 238, 220, 0.5); }
+.sound-toggle {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 14px; border-radius: 999px;
+  border: 2px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer;
+  font: 600 14px var(--f-cond); letter-spacing: 0.05em; text-transform: uppercase;
+}
+.sound-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sound-toggle svg path:first-child { fill: currentColor; }
+.sound-toggle .st-off { display: none; }
+.sound-toggle[aria-pressed='false'] .st-wave { display: none; }
+.sound-toggle[aria-pressed='false'] .st-off { display: inline; }
+
+/* ------------------------------------------------------------ film */
+.film { position: relative; height: 100svh; background: var(--night); color: var(--cream); }
+.film-sticky { position: relative; height: 100svh; overflow: hidden; }
+.film-stage { position: absolute; inset: 0; }
+.film-video, .film-frame, .film-still {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 58% 50%;
+}
+.film-video, .film-frame { opacity: 0; }
+.film-video.is-shown, .film-frame.is-shown { opacity: 1; }
+.film-stage { opacity: 0; transition: opacity 0.6s; }
+.film.is-ready .film-stage { opacity: 1; }
+.film-still { display: none; }
+/* velo scuro sul lato del testo + sotto la barra */
+.film-shade {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(var(--veil), 0.86) 0%, rgba(var(--veil), 0.66) 26%, rgba(var(--veil), 0.2) 46%, rgba(var(--veil), 0) 58%),
+    linear-gradient(rgba(var(--veil), 0.5) 0, rgba(var(--veil), 0) 22%),
+    linear-gradient(0deg, rgba(var(--veil), 0.55) 0, rgba(var(--veil), 0) 20%);
+}
+.film-veil { position: absolute; inset: 0; background: var(--night); opacity: 0; pointer-events: none; transition: opacity 0.38s ease; }
+.film-veil.is-on { opacity: 1; }
+
+.film-panels { position: absolute; inset: 0; pointer-events: none; }
+.fp {
+  position: absolute; left: var(--gutter); top: 50%; width: min(520px, 38vw); margin-top: -40px;
+  translate: 0 -50%; opacity: 0; transform: translate3d(0, 22px, 0);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.fp.is-on { pointer-events: auto; opacity: 1; transform: none; transition: opacity 0.7s ease 0.1s, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s; }
+.fp-eyebrow, .fp-num {
+  margin: 0 0 14px; font: 700 15px var(--f-cond); letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold);
+}
+.fp-title {
+  margin: 0 0 16px; font: 400 clamp(40px, 4.4vw, 68px) / 1.02 var(--f-display); letter-spacing: 0.005em; color: var(--cream);
+  text-wrap: balance; text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+}
+.fp--intro .fp-title { font: 400 clamp(26px, 2.6vw, 38px) / 1.15 var(--f-brush); text-transform: uppercase; color: var(--cream); margin: 22px 0 16px; }
+.fp-body { margin: 0; max-width: 34ch; font: 500 clamp(18px, 1.35vw, 20px) / 1.55 var(--f-body); color: rgba(246, 238, 220, 0.9); text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5); }
+.fp-body sup, .fp-title sup { color: var(--gold); font-size: 0.45em; vertical-align: super; }
+.fp-foot { display: none; margin-top: 10px; font-size: 13px; color: rgba(246, 238, 220, 0.62); }
+.wordmark--film { align-items: flex-start; margin: 0; }
+.wordmark--film .wm-mamas { font-size: clamp(72px, 9vw, 140px); }
+.wordmark--film .wm-pizza { font-size: clamp(54px, 6.6vw, 104px); margin-left: 0.6em; color: var(--cream); }
+.fp-next {
+  margin-top: 30px; display: inline-flex; align-items: center; gap: 14px; padding: 0; border: 0; background: none; cursor: pointer;
+  color: var(--cream); font: 700 15px var(--f-cond); letter-spacing: 0.16em; text-transform: uppercase;
+}
+.fp-next i { position: relative; width: 30px; height: 46px; border: 2px solid rgba(246, 238, 220, 0.7); border-radius: 16px; }
+.fp-next i::after { content: ''; position: absolute; left: 50%; top: 9px; width: 4px; height: 9px; margin-left: -2px; border-radius: 2px; background: var(--gold); animation: wheel 1.8s infinite; }
+@keyframes wheel { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(14px); opacity: 0; } 100% { opacity: 0; } }
+.fp-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.fp-actions .btn--ghost { background: transparent; color: var(--cream); border-color: var(--cream); box-shadow: 3px 4px 0 rgba(0, 0, 0, 0.6); }
+.fp-added { min-height: 1.4em; margin: 12px 0 0; font: 600 16px var(--f-cond); letter-spacing: 0.04em; color: var(--gold); }
+
+/* termometro e timer del forno */
+.oven-hud {
+  position: absolute; right: calc(var(--gutter) + 64px); top: calc(var(--nav-h) + 22px);
+  display: grid; grid-template-columns: auto auto; gap: 6px 26px; padding: 16px 20px 14px; border-radius: 14px;
+  background: rgba(var(--veil), 0.58); border: 1px solid rgba(233, 180, 76, 0.35);
+  opacity: 0; transform: translate3d(0, -10px, 0); transition: opacity 0.4s, transform 0.4s;
+}
+.oven-hud.is-on { opacity: 1; transform: none; }
+.oh-cell { display: grid; gap: 2px; }
+.oh-label { font: 700 13px var(--f-cond); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(246, 238, 220, 0.72); }
+.oh-val { font: 400 44px/1 var(--f-display); color: var(--cream); font-variant-numeric: tabular-nums; min-width: 2.6em; }
+.oh-val small { font-size: 0.5em; margin-left: 3px; color: var(--gold); }
+.oh-bar { grid-column: 1 / -1; height: 4px; margin-top: 6px; border-radius: 2px; background: rgba(246, 238, 220, 0.16); overflow: hidden; }
+.oh-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--ember)); transform-origin: 0 50%; transform: scaleX(0); }
+
+/* binario dei passaggi */
+.film-rail { position: absolute; right: var(--gutter); top: 50%; translate: 0 -50%; }
+.film-rail ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.film-rail button {
+  position: relative; display: flex; align-items: center; justify-content: flex-end; width: 44px; height: 30px;
+  padding: 0; border: 0; background: none; cursor: pointer; color: var(--cream);
+}
+.film-rail button::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: rgba(246, 238, 220, 0.45); transition: transform 0.3s, background 0.3s; }
+.film-rail button[aria-current='true']::after { background: var(--gold); transform: scale(1.6); }
+.film-rail button span {
+  position: absolute; right: 26px; white-space: nowrap; font: 700 13px var(--f-cond); letter-spacing: 0.12em; text-transform: uppercase;
+  opacity: 0; transform: translate3d(6px, 0, 0); transition: opacity 0.25s, transform 0.25s; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+}
+.film-rail button:hover span, .film-rail button:focus-visible span, .film-rail button[aria-current='true'] span { opacity: 1; transform: none; }
+.film-note { position: absolute; left: var(--gutter); bottom: 16px; margin: 0 0 0 70px; font-size: 13px; color: rgba(246, 238, 220, 0.6); }
+
+/* ------------------------------------------------------------ footer: scena di chiusura a tutto schermo */
+.footer {
+  position: relative; min-height: 100svh; display: grid; grid-template-rows: auto 1fr; padding-bottom: 0;
+  background: linear-gradient(rgba(var(--veil), 0.7), rgba(var(--veil), 0.9)), url('../media/poster-margherita.jpg') 58% 50% / cover var(--night);
+  color: var(--cream);
+}
+.footer .footer-inner { align-content: center; padding: 64px var(--gutter) 110px; gap: 22px; }
+.footer .wordmark--foot .wm-mamas { font-size: clamp(72px, 10vw, 150px); }
+.footer .wordmark--foot .wm-pizza { font-size: clamp(54px, 7.4vw, 110px); color: var(--cream); }
+.footer .buon { font-size: clamp(28px, 4vw, 46px); }
+.footer-links a { color: var(--cream); }
+.footer .legal { color: rgba(246, 238, 220, 0.66); }
+
+/* ------------------------------------------------------------ tablet */
+@media (max-width: 1080px) {
+  .fp { width: min(500px, 52vw); }
+  .sound-toggle .st-label { display: none; }
+  .sound-toggle { padding: 0 10px; }
+}
+
+/* ------------------------------------------------------------ telefono: testo in basso, pizza in alto */
+@media (max-width: 760px) {
+  /* telefono: il 16:9 sta in alto, grande, e il testo vive sotto su fondo scuro (niente testo sopra la pizza) */
+  .film:not(.is-static) :is(.film-video, .film-frame) { top: calc(var(--nav-h) - 8px); height: 54svh; bottom: auto; object-position: 52% 62%; }
+  .film-still { object-position: 52% 50%; }
+  .film:not(.is-static) .film-shade {
+    background:
+      linear-gradient(rgba(var(--veil), 0) calc(var(--nav-h) + 40svh), var(--night) calc(var(--nav-h) + 53svh)),
+      linear-gradient(rgba(var(--veil), 0.7) 0, rgba(var(--veil), 0) calc(var(--nav-h) + 40px));
+  }
+  .fp { left: var(--gutter); right: calc(var(--gutter) + 18px); width: auto; top: auto; bottom: calc(118px + env(safe-area-inset-bottom)); margin: 0; translate: none; }
+  .fp-title { font-size: clamp(34px, 10vw, 44px); }
+  .wordmark--film .wm-mamas { font-size: clamp(56px, 16vw, 72px); }
+  .wordmark--film .wm-pizza { font-size: clamp(44px, 12vw, 56px); }
+  .fp--intro .fp-title { font-size: 22px; margin-top: 14px; }
+  .fp--intro .fp-eyebrow { display: none; }
+  .fp--intro .wordmark--film .wm-mamas { font-size: 50px; }
+  .fp--intro .wordmark--film .wm-pizza { font-size: 40px; }
+  .fp-body { font-size: 17px; max-width: none; }
+  .fp-next { margin-top: 18px; }
+  .oven-hud { right: auto; left: var(--gutter); top: calc(var(--nav-h) + 12px); padding: 12px 14px 10px; gap: 4px 18px; }
+  .oh-val { font-size: 34px; }
+  .film-rail { right: 4px; top: 40%; }
+  .film-rail ol { gap: 0; }
+  .film-rail button { width: 28px; height: 24px; justify-content: center; }
+  .film-rail button span { display: none; }
+  .fp--end .fp-actions .btn { width: 100%; }
+  .fp--end .fp-actions .btn--ghost { display: none; } /* il menù è già nella barra in basso */
+  .fp--end .fp-actions { margin-top: 18px; }
+  .film-note { display: none; }
+  .fp-foot { display: block; }
+  .demo-ribbon { left: auto; right: -50px; bottom: auto; top: calc(var(--nav-h) + 20px); }
+}
+
+/* ------------------------------------------------------------ meno movimento: niente film, la Margherita finita e i passaggi in fila */
+.film.is-static { height: auto; }
+.film.is-static .film-sticky { position: relative; height: auto; min-height: 100svh; padding: calc(var(--nav-h) + 40px) var(--gutter) 80px; }
+.film.is-static .film-stage { display: none; }
+.film.is-static .film-still { display: block; }
+.film.is-static .film-shade { background: rgba(var(--veil), 0.78); }
+.film.is-static .film-panels { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 36px 48px; }
+.film.is-static .fp { position: static; width: auto; opacity: 1; translate: none; margin: 0; pointer-events: auto; }
+.film.is-static .fp--intro { grid-column: 1 / -1; }
+.film.is-static .film-rail, .film.is-static .fp-next { display: none; }
+.film.is-static .oven-hud { position: relative; inset: auto; opacity: 1; transform: none; margin-top: 36px; width: max-content; }
+.film.is-static .oh-bar i { transform: none; }
+.film.is-static .film-note { position: relative; inset: auto; margin: 24px 0 0; }
+@media (prefers-reduced-motion: reduce) {
+  .fp-next i::after { animation: none; }
+  .oven-hud, .film-video { transition: none; }
+}
+
+/* ------------------------------------------------------------ cambio pagina: cartone della pizza */
+/* sostituisce il sipario rosso: il coperchio cala incernierato in alto (chiude il cartone), poi si rialza (lo apre) */
+.curtain { background: none; transform: none; perspective: 1400px; perspective-origin: 50% -20%; will-change: auto; }
+.curtain::before, .curtain::after { display: none; }
+.curtain.is-cover, .curtain.is-exit { animation: none; }
+.box-dim { position: absolute; inset: 0; background: rgba(13, 9, 7, 0.55); opacity: 0; }
+.box-lid {
+  position: absolute; inset: 0; display: grid; place-items: center; transform-origin: 50% 0; transform: rotateX(-96deg);
+  backface-visibility: hidden; color: #3a2414;
+  background:
+    radial-gradient(120% 80% at 50% 45%, rgba(255, 236, 200, 0.28), transparent 60%),
+    repeating-linear-gradient(90deg, rgba(90, 56, 24, 0.07) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 4px),
+    #c99b62;
+  box-shadow: inset 0 0 0 14px #b98a52, inset 0 0 0 16px rgba(58, 36, 20, 0.35), inset 0 -40px 80px rgba(58, 36, 20, 0.25);
+}
+.box-flap { position: absolute; left: 0; right: 0; bottom: 0; height: 26px; background: linear-gradient(#a97a45, #8f6435); box-shadow: 0 -2px 0 rgba(58, 36, 20, 0.35); }
+.curtain.is-cover .box-lid { animation: lid-close 0.72s cubic-bezier(0.55, 0, 0.3, 1) forwards; }
+.curtain.is-hold .box-lid { transform: none; }
+.curtain.is-exit .box-lid { animation: lid-open 0.74s cubic-bezier(0.6, 0, 0.4, 1) forwards; }
+.curtain.is-cover .box-dim { animation: dim-in 0.72s forwards; }
+.curtain.is-hold .box-dim { opacity: 1; }
+.curtain.is-exit .box-dim { animation: dim-out 0.74s forwards; }
+@keyframes lid-close { 0% { transform: rotateX(-96deg); } 78% { transform: rotateX(3deg); } 100% { transform: none; } }
+@keyframes lid-open { 0% { transform: none; } 18% { transform: rotateX(4deg); } 100% { transform: rotateX(-100deg); } }
+@keyframes dim-in { to { opacity: 1; } }
+@keyframes dim-out { from { opacity: 1; } to { opacity: 0; } }
+.box-stamp {
+  display: grid; justify-items: center; gap: 6px; padding: 26px 40px 22px; border: 4px solid rgba(58, 36, 20, 0.82); border-radius: 50% / 46%;
+  transform: rotate(-4deg); mix-blend-mode: multiply;
+}
+.curtain .box-stamp .wm-mamas { color: #3a2414; text-shadow: none; font-size: clamp(54px, 10vw, 120px); }
+.curtain .box-stamp .wm-pizza { color: #3a2414; font-size: clamp(40px, 7vw, 84px); }
+.box-ring { font: 700 13px var(--f-cond); letter-spacing: 0.2em; text-transform: uppercase; }
+.curtain .curtain-page { color: var(--red-deep); margin-top: 22px; }
+.curtain .curtain-line { color: #3a2414; }
+.curtain.is-cover .curtain-inner { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .curtain.is-cover .box-lid, .curtain.is-exit .box-lid { animation-duration: 0.01s; }
+  .curtain.is-cover .box-dim, .curtain.is-exit .box-dim { animation-duration: 0.01s; }
+}
+
+/* ================================================= FOTO REALI DEL MENÙ (revisione 2) */
+.menu-photo { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity 0.45s ease; background: #120c0a; }
+.menu-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; opacity: 0; transform: scale(1.04); transition: opacity 0.55s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.menu-photo img.is-on { opacity: 1; transform: none; }
+.mp-split { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; opacity: 0; transition: opacity 0.28s ease; pointer-events: none; }
+.mp-split.is-on { opacity: 1; }
+.menu-stage.is-photo .menu-photo { opacity: 1; pointer-events: auto; }
+.menu-stage.is-photo .stage-hint, .menu-stage.is-photo .strata, .menu-stage.is-photo .explode-btn { opacity: 0; pointer-events: none; }
+.split-btn { position: absolute; z-index: 3; right: 14px; bottom: 14px; min-height: 40px; padding: 8px 14px; font-size: 13px; box-shadow: 2px 3px 0 var(--ink); transition: opacity 0.25s, transform 0.15s, box-shadow 0.15s; }
+.split-btn svg { width: 16px; height: 16px; fill: none; }
+.split-btn[aria-pressed='true'] { background: var(--red); color: #fff; }
+.menu-stage:not(.is-photo) .split-btn { opacity: 0; pointer-events: none; }
+.view-toggle { position: absolute; z-index: 3; left: 14px; bottom: 14px; display: flex; padding: 3px; gap: 3px; border-radius: 99px; background: rgba(18, 12, 10, 0.72); backdrop-filter: blur(6px); }
+.view-toggle button { min-height: 36px; padding: 6px 14px; border: 0; border-radius: 99px; background: transparent; color: #f6ead2; font: 700 13px var(--f-cond); letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+.view-toggle button[aria-pressed='true'] { background: var(--cream); color: var(--ink); }
+.view-toggle button:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
+
+.mi-btn { display: grid; grid-template-columns: 76px 1fr; column-gap: 14px; align-items: center; }
+.mi-thumb { grid-row: span 2; width: 76px; height: 57px; object-fit: cover; border-radius: 10px; border: 2px solid var(--ink); background: #2a1d16; }
+.mi-btn > .mi-line, .mi-btn > .mi-ing { grid-column: 2; }
+
+.fmt-photo { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; border: 3px solid var(--ink); background: #2a1d16; }
+.price-list .pl-thumb { width: 64px; height: 48px; flex: none; object-fit: cover; border-radius: 9px; border: 2px solid var(--ink); background: #2a1d16; }
+.also ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.also li { display: grid; padding: 0; overflow: hidden; border-radius: 14px; text-align: center; }
+.also li img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-bottom: 2px solid var(--ink); }
+.also li span { padding: 7px 8px; }
+
+@media (max-width: 900px) {
+  .view-toggle { left: 10px; bottom: 10px; }
+  .view-toggle button { min-height: 32px; padding: 4px 11px; font-size: 11px; }
+  .split-btn { min-height: 34px; padding: 5px 10px; font-size: 11px; right: 10px; bottom: 10px; }
+  .mi-btn { grid-template-columns: 62px 1fr; column-gap: 11px; }
+  .mi-thumb { width: 62px; height: 47px; }
+}
+@media (max-width: 420px) {
+  .price-list .pl-thumb { width: 52px; height: 39px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-photo img { transition: opacity 0.2s linear; transform: none; }
+}
+html.no-3d .view-toggle { display: none; }
